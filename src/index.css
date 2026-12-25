@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme inline {
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --color-main: var(--main);
+  --color-on-main: var(--on-main);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-light: var(--light);
+  --color-on-light: var(--on-light);
+  --color-dark: var(--dark);
+  --color-on-dark: var(--on-dark);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --ease-spring: var(--spring);
+}
+
+:root {
+  --spring: linear(0, 0.21 6%, 0.68 15%, 1.02 25%, 1.1 32%, 1.08 40%, 1 56%, 0.99 70%, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@property --main {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: white;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: white;
+}
+@property --light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: white;
+}
+@property --dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
+}
+
+.palette {
+  --paper: color-mix(in oklab, var(--light) 16%, white);
+  --ink: oklch(from var(--main) 0.22 min(c, 0.04) h);
+  --soft: oklch(from var(--main) 0.36 min(c, 0.04) h);
+  transition:
+    --main 0.25s,
+    --accent 0.25s,
+    --light 0.25s,
+    --dark 0.25s;
+  transition-timing-function: ease-out;
+}
+
+.aurora {
+  position: absolute;
+  width: 85vmax;
+  height: 85vmax;
+  background: radial-gradient(closest-side, var(--tw-gradient-from), transparent);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wheel {
+  background: radial-gradient(closest-side, #fff, #fff0), conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 99px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.slider:active {
+  cursor: grabbing;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  border: 4px solid white;
+  background: var(--main);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  transition: scale 0.4s var(--spring);
+}
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  border: 4px solid white;
+  background: var(--main);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  transition: scale 0.4s var(--spring);
+}
+.slider:hover::-webkit-slider-thumb {
+  scale: 1.15;
+}
+.slider:active::-webkit-slider-thumb {
+  scale: 1.35;
+}
+.slider:hover::-moz-range-thumb {
+  scale: 1.15;
+}
+.slider:active::-moz-range-thumb {
+  scale: 1.35;
+}
+
+.golden {
+  display: grid;
+  aspect-ratio: 1 / 1.618;
+  grid-template-columns: minmax(0, 618fr) minmax(0, 382fr);
+  grid-template-rows: minmax(0, 1000fr) minmax(0, 236fr) minmax(0, 382fr);
+  grid-template-areas: "main main" "light dark" "light accent";
+}
+@media (width >= 40rem) {
+  .golden {
+    aspect-ratio: 1.618;
+    grid-template-columns: minmax(0, 1000fr) minmax(0, 236fr) minmax(0, 382fr);
+    grid-template-rows: minmax(0, 618fr) minmax(0, 382fr);
+    grid-template-areas: "main light light" "main dark accent";
+  }
+}
+
+.spiral {
+  stroke-dasharray: 1;
+  animation: draw 2.2s 0.5s var(--glide) backwards;
+}
+.unfold {
+  animation: unfold 0.9s var(--glide) backwards;
+}
+.pop {
+  animation: pop 0.45s var(--spring);
+}
+.rise {
+  transform-origin: bottom;
+  animation: rise 0.8s var(--glide) backwards;
+}
+.shake {
+  animation: shake 0.35s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-9vw, 14vh) scale(1.2);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes rise {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes shake {
+  25% {
+    translate: -5px;
+  }
+  50% {
+    translate: 4px;
+  }
+  75% {
+    translate: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must win over every animation utility. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: same reason. */
+    transition: none !important;
+  }
+}

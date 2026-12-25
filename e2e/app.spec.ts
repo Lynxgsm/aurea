@@ -1,0 +1,77 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const hex = (page: Page) => page.getByRole("textbox", { name: "Hexa" });
+
+let problems: string[];
+
+test.beforeEach(async ({ page }) => {
+  problems = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  page.on("response", (response) => response.status() >= 400 && problems.push(response.url()));
+  // Keeps the tests away from the clipboard of the machine that runs them.
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = async (text) => {
+      document.documentElement.dataset.copied = text;
+    };
+  });
+});
+
+test.afterEach(() => expect(problems).toEqual([]));
+
+test("loads its styles and font, without horizontal scroll", async ({ page }) => {
+  await page.goto("");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => [...document.fonts].some((font) => font.status === "loaded"))).toBe(true);
+  for (const name of ["Festival", "Boutique", "Application", "Magazine"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test("dragging on the wheel changes the color", async ({ page }) => {
+  await page.goto("");
+  const wheel = (await page.locator("#couleur .wheel").boundingBox())!;
+  const at = (x: number, y: number) => [wheel.x + wheel.width * x, wheel.y + wheel.height * y] as const;
+  await page.mouse.move(...at(0.5, 0.5));
+  await page.mouse.down();
+  await page.mouse.move(...at(0.7, 0.5), { steps: 4 });
+  const halfway = await hex(page).inputValue();
+  await page.mouse.move(...at(0.9, 0.5), { steps: 4 });
+  await page.mouse.up();
+  const dropped = await hex(page).inputValue();
+  expect(halfway).not.toBe("#7639B3");
+  expect(dropped).not.toBe(halfway);
+
+  await page.mouse.move(...at(0.2, 0.2));
+  expect(await hex(page).inputValue()).toBe(dropped);
+});
+
+test("the copied link opens the same palette", async ({ page }) => {
+  await page.goto("");
+  await hex(page).fill("#FF0000");
+  await page.getByRole("button", { name: "Copier le lien" }).click();
+  await expect(page.getByRole("button", { name: "Copié" })).toBeVisible();
+  const link = await page.evaluate(() => document.documentElement.dataset.copied!);
+
+  await page.goto(link);
+  await expect(hex(page)).toHaveValue("#FF0000");
+});
+
+test("saved palettes survive a reload", async ({ page }) => {
+  await page.goto("");
+  await hex(page).fill("#FF0000");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(page).toHaveURL(/couleur=FF0000/);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Enregistrée", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reprendre la palette #FF0000" })).toBeVisible();
+});
+
+test("the color stays within reach while scrolling", async ({ page, isMobile }) => {
+  await page.goto("");
+  await page.getByRole("heading", { name: "Lisibilité de votre palette" }).scrollIntoViewIfNeeded();
+  if (isMobile) {
+    await page.getByRole("link", { name: "Revenir à la roue chromatique" }).click();
+  }
+  await expect(page.locator("#couleur .wheel")).toBeInViewport();
+});
