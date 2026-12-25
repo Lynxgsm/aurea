@@ -32,18 +32,19 @@ test("dragging on the wheel changes the color", async ({ page }) => {
   await page.goto("");
   const wheel = (await page.locator("#couleur .wheel").boundingBox())!;
   const at = (x: number, y: number) => [wheel.x + wheel.width * x, wheel.y + wheel.height * y] as const;
+  const saturation = page.locator("#couleur").getByRole("slider", { name: "Saturation" });
   await page.mouse.move(...at(0.5, 0.5));
   await page.mouse.down();
-  await page.mouse.move(...at(0.7, 0.5), { steps: 4 });
-  const halfway = await hex(page).inputValue();
-  await page.mouse.move(...at(0.9, 0.5), { steps: 4 });
+  await expect(saturation).toHaveValue(/^[01]$/);
+  await page.mouse.move(...at(0.75, 0.5));
+  await expect(saturation).toHaveValue(/^(49|50|51)$/);
+  await page.mouse.move(...at(1, 0.5));
+  await expect(saturation).toHaveValue(/^(99|100)$/);
   await page.mouse.up();
-  const dropped = await hex(page).inputValue();
-  expect(halfway).not.toBe("#7639B3");
-  expect(dropped).not.toBe(halfway);
 
+  const dropped = await hex(page).inputValue();
   await page.mouse.move(...at(0.2, 0.2));
-  expect(await hex(page).inputValue()).toBe(dropped);
+  await expect(hex(page)).toHaveValue(dropped);
 });
 
 test("the copied link opens the same palette", async ({ page }) => {
