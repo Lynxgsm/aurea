@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope";
 
+@custom-variant dark {
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: "Manrope Variable", system-ui, sans-serif;
   --color-main: var(--main);
@@ -154,6 +165,12 @@
   stroke-dasharray: 1;
   animation: draw 2.2s 0.5s var(--glide) backwards;
 }
+/* Keeps what scrolls into view, such as the focused button, clear of the compact picker. */
+@media (width < 64rem) {
+  :root {
+    scroll-padding-bottom: 6rem;
+  }
+}
 /* Slows the picker down over 240px of scrolling, where sticky alone stops it dead after 120px. */
 @media (width >= 64rem) {
   .settle {
@@ -173,6 +190,84 @@
 @starting-style {
   .slide-up:not([hidden]) {
     translate: 0 calc(100% + 1rem);
+  }
+}
+/* The delays let the page finish its fade first, then play sun, shadow, craters and stars in turn. */
+.sun-moon {
+  --sun: oklch(0.83 0.16 80);
+  transition: rotate 1s 0.15s var(--glide);
+
+  .disc,
+  .rays,
+  .ray {
+    transform-origin: 12px 12px;
+  }
+  .disc {
+    scale: 0.52;
+    fill: var(--sun);
+    transition:
+      scale 0.8s 0.15s var(--spring),
+      fill 0.5s 0.15s;
+  }
+  .shadow {
+    translate: 14px -14px;
+    transition: translate 0.8s 0.25s var(--glide);
+  }
+  .craters {
+    opacity: 0;
+    transition: opacity 0.2s 0.15s;
+  }
+  .rays {
+    transition: rotate 1s 0.15s var(--glide);
+  }
+  .ray {
+    fill: var(--sun);
+    transition: scale 0.5s var(--spring);
+  }
+  .star {
+    transform-origin: 0 0;
+    scale: 0;
+    rotate: -90deg;
+    fill: var(--soft);
+    transition:
+      scale 0.6s var(--spring),
+      rotate 0.8s var(--glide);
+  }
+
+  &[data-moon="true"] {
+    rotate: -12deg;
+
+    .disc {
+      scale: 1;
+      fill: var(--ink);
+    }
+    .shadow {
+      translate: 0 0;
+    }
+    .craters {
+      opacity: 1;
+      transition: opacity 0.5s 0.6s;
+    }
+    .rays {
+      rotate: 90deg;
+    }
+    .ray {
+      scale: 0;
+      transition-timing-function: ease-in;
+      transition-duration: 0.25s;
+    }
+    .star {
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+}
+:is(:hover, :focus-visible) > .sun-moon {
+  .rays {
+    rotate: 45deg;
+  }
+  &[data-moon="true"] {
+    rotate: 6deg;
   }
 }
 .unfold {

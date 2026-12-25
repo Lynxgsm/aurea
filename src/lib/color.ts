@@ -80,10 +80,19 @@ export function toOklab(rgb: Rgb): [lightness: number, a: number, b: number] {
   ];
 }
 
-export function toOklch(color: Color) {
+export function oklchParts(color: Color) {
   const [lightness, a, b] = toOklab(toRgb(color));
   const chroma = Math.hypot(a, b);
   const hue = chroma < 0.0005 ? 0 : ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360;
-  const alpha = color.a < 1 ? ` / ${Math.round(color.a * 100)}%` : "";
-  return `oklch(${Number(lightness.toFixed(4))} ${Number(chroma.toFixed(4))} ${Number(hue.toFixed(2))}${alpha})`;
+  return { lightness, chroma, hue };
+}
+
+export const formatOklch = (lightness: number, chroma: number, hue: number, alpha = 1) =>
+  `oklch(${Number(lightness.toFixed(4))} ${Number(chroma.toFixed(4))} ${Number(hue.toFixed(2))}${
+    alpha < 1 ? ` / ${Math.round(alpha * 100)}%` : ""
+  })`;
+
+export function toOklch(color: Color) {
+  const { lightness, chroma, hue } = oklchParts(color);
+  return formatOklch(lightness, chroma, hue, color.a);
 }

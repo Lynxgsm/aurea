@@ -21,10 +21,12 @@ export function Slider({
   slider,
   color,
   onChange,
+  compact = false,
 }: {
   slider: Channel;
   color: Color;
   onChange: (color: Color) => void;
+  compact?: boolean;
 }) {
   const { key, label, max } = slider;
   const scale = key === "h" ? 1 : 100;
@@ -32,8 +34,10 @@ export function Slider({
   const text = key === "h" ? `${value}°` : formatPercent(value / scale);
 
   return (
-    <label className="grid grow grid-cols-[var(--label,auto)_1fr_3rem] items-center gap-3 text-sm font-semibold">
-      {label()}
+    <label
+      className={`grid grow items-center gap-3 text-sm font-semibold ${compact ? "" : "grid-cols-[5rem_1fr_3rem]"}`}
+    >
+      <span className={compact ? "sr-only" : ""}>{label()}</span>
       <input
         type="range"
         max={max}
@@ -45,7 +49,7 @@ export function Slider({
           background: key === "a" ? `linear-gradient(90deg, white, ${toHex({ ...color, a: 1 })})` : track(key, color),
         }}
       />
-      <span className="text-right tabular-nums">{text}</span>
+      {!compact && <span className="text-right tabular-nums">{text}</span>}
     </label>
   );
 }

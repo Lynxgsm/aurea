@@ -56,7 +56,7 @@ export function PaletteActions({
         </button>
       </div>
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-semibold">
-        <a href="#lisibilite" className="tabular-nums underline underline-offset-4">
+        <a href="#readability" className="tabular-nums underline underline-offset-4">
           {m.score_link({ score: formatNumber(score) })}
         </a>
         {score < GOOD_SCORE && (

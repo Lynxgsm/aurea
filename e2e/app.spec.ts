@@ -30,9 +30,9 @@ test("loads its styles and font, without horizontal scroll", async ({ page }) =>
 
 test("dragging on the wheel changes the color", async ({ page }) => {
   await page.goto("");
-  const wheel = (await page.locator("#couleur .wheel").boundingBox())!;
+  const wheel = (await page.locator("#picker .wheel").boundingBox())!;
   const at = (x: number, y: number) => [wheel.x + wheel.width * x, wheel.y + wheel.height * y] as const;
-  const saturation = page.locator("#couleur").getByRole("slider", { name: "Saturation" });
+  const saturation = page.locator("#picker").getByRole("slider", { name: "Saturation" });
   await page.mouse.move(...at(0.5, 0.5));
   await page.mouse.down();
   await expect(saturation).toHaveValue(/^[01]$/);
@@ -62,7 +62,7 @@ test("saved palettes survive a reload", async ({ page }) => {
   await page.goto("");
   await hex(page).fill("#FF0000");
   await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
-  await expect(page).toHaveURL(/couleur=FF0000/);
+  await expect(page).toHaveURL(/color=FF0000/);
   await page.reload();
   await expect(page.getByRole("button", { name: "Enregistrée", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Reprendre la palette #FF0000" })).toBeVisible();
@@ -74,7 +74,25 @@ test("the color stays within reach while scrolling", async ({ page, isMobile }) 
   if (isMobile) {
     await page.getByRole("link", { name: "Revenir à la roue chromatique" }).click();
   }
-  await expect(page.locator("#couleur .wheel")).toBeInViewport();
+  await expect(page.locator("#picker .wheel")).toBeInViewport();
+});
+
+test("the theme button stays visible at any scroll position", async ({ page }) => {
+  await page.goto("");
+  const button = page.getByRole("button", { name: /^Passer en mode/ }).and(page.locator(":visible"));
+  const height = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  for (let top = 0; top <= height; top += 150) {
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), top);
+    await expect
+      .poll(async () => {
+        for (const candidate of await button.all()) {
+          const box = await candidate.boundingBox();
+          if (box && box.y >= -3 && box.y + box.height <= page.viewportSize()!.height) return true;
+        }
+        return false;
+      }, `at ${top}px`)
+      .toBe(true);
+  }
 });
 
 test.describe("with an English browser in dark mode", () => {
@@ -89,12 +107,28 @@ test.describe("with an English browser in dark mode", () => {
 
     await page.getByRole("button", { name: "Switch to light mode" }).click();
     await page.getByRole("button", { name: "Français" }).click();
-    await expect(page.getByRole("button", { name: "Passer en mode sombre" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Passer en mode sombre" }).first()).toBeVisible();
     await expect.poll(() => background(page)).not.toBe(dark);
 
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-    await expect(page.getByRole("button", { name: "Passer en mode sombre" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Passer en mode sombre" }).first()).toBeVisible();
     expect(await background(page)).not.toBe(dark);
   });
+});
+
+test("every demo site changes with the theme", async ({ page }) => {
+  await page.goto("");
+  const demo = page.locator(".\\@container");
+  const colors = () =>
+    demo.evaluate((element) =>
+      [...element.querySelectorAll("*")].map((child) => getComputedStyle(child).backgroundColor).join(),
+    );
+  for (const name of ["Festival", "Boutique", "Application", "Magazine"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.emulateMedia({ colorScheme: "light" });
+    const light = await colors();
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect.poll(colors, name).not.toBe(light);
+  }
 });

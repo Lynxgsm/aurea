@@ -20,12 +20,15 @@ annoncent leur contenu, les résultats en gras ([motifs de lecture](https://www.
 
 « Améliorer ma couleur » cherche la couleur la plus proche qui obtient au moins 8 sur 10, en gardant la teinte et la
 saturation avant la luminosité. Les palettes enregistrées et récentes restent dans le navigateur (`localStorage`), et
-l'adresse `?couleur=7639B3` ouvre une palette.
+l'adresse `?color=7639B3` ouvre une palette.
 
-La langue et le thème suivent le navigateur et le système. Deux boutons en haut de la page permettent d'en changer.
+La langue et le thème suivent le navigateur et le système. Un bouton permet de changer chacun d'eux, et celui du thème reste
+visible pendant le défilement.
 
-« Copier pour Tailwind » produit des variables CSS pour Tailwind v4 aux noms de shadcn/ui : `primary`
-(principale), `secondary` (claire), `accent` et `foreground` (sombre). À coller à la fin du fichier CSS global.
+« Copier pour Tailwind » produit toutes les couleurs de shadcn/ui pour Tailwind v4, en clair et en sombre, sauf
+`destructive`. `primary` est la principale, `secondary` la claire, `accent` l'accent et `foreground` la sombre. Les fonds,
+les bordures et le texte du mode sombre sont des gris teintés avec la couleur principale. À coller à la fin du fichier CSS
+global.
 
 ```bash
 bun install

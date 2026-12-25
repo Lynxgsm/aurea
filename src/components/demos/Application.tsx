@@ -17,7 +17,7 @@ export function Application() {
   const runs = WEEKS[week]!.km;
 
   return (
-    <div className="grid bg-dark text-on-dark @2xl:min-h-[600px] @2xl:grid-cols-[382fr_618fr]">
+    <div className="grid bg-surface text-ink dark:bg-dark dark:text-on-dark @2xl:min-h-[600px] @2xl:grid-cols-[382fr_618fr]">
       <div className="flex flex-col justify-between gap-10 p-6 @lg:p-10">
         <p className="text-xl font-bold">Foulée</p>
         <div>

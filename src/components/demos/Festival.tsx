@@ -48,7 +48,7 @@ export function Festival({ hue }: { hue: number }) {
 
   return (
     <>
-      <div className="grid bg-main text-on-main @2xl:grid-cols-[618fr_382fr]">
+      <div className="grid bg-main text-on-main dark:bg-dark dark:text-on-dark @2xl:grid-cols-[618fr_382fr]">
         <div className="flex flex-col justify-between gap-14 p-6 @lg:p-10">
           <p className="text-xl font-bold">Contretemps</p>
           <div>
@@ -74,7 +74,7 @@ export function Festival({ hue }: { hue: number }) {
         </div>
       </div>
 
-      <div className="grid bg-light text-on-light @2xl:grid-cols-[382fr_618fr]">
+      <div className="grid bg-light text-on-light dark:bg-surface dark:text-ink @2xl:grid-cols-[382fr_618fr]">
         <div role="group" aria-label={m.festival_nights()} className="flex flex-col p-3 @lg:p-6">
           {NIGHTS.map(({ day }, index) => (
             <button
@@ -83,14 +83,14 @@ export function Festival({ hue }: { hue: number }) {
               aria-pressed={index === night}
               onClick={() => setNight(index)}
               className={`cursor-pointer rounded-xl px-4 py-3 text-left text-2xl font-bold transition-[translate] duration-500 ease-spring focus-visible:outline-current ${
-                index === night ? "bg-dark text-on-dark" : "hover:translate-x-2"
+                index === night ? "bg-dark text-on-dark dark:bg-light dark:text-on-light" : "hover:translate-x-2"
               }`}
             >
               {days[day]}
             </button>
           ))}
         </div>
-        <div className="flex flex-col items-start justify-between gap-6 bg-dark p-6 text-on-dark @lg:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 bg-dark p-6 text-on-dark dark:bg-main dark:text-on-main @lg:p-10">
           <div key={night} className="pop">
             <h4 className="text-3xl font-bold tracking-tight">{current.artist}</h4>
             <p className="mt-3 max-w-[46ch] text-lg">{current.detail()}</p>

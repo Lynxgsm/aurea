@@ -21,9 +21,9 @@ export function Shop() {
         aria-pressed={lit}
         aria-label={m.shop_lamp()}
         onClick={() => setLit(!lit)}
-        className="group relative flex min-h-[380px] bg-linear-to-b from-light from-30% to-accent cursor-pointer items-end justify-center overflow-hidden focus-visible:-outline-offset-6 focus-visible:outline-current"
+        className="group relative flex min-h-[380px] bg-linear-to-b from-light from-30% to-accent dark:from-dark dark:to-main cursor-pointer items-end justify-center overflow-hidden focus-visible:-outline-offset-6 focus-visible:outline-current"
       >
-        <span className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-b from-main to-dark" />
+        <span className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-b from-main to-dark dark:from-dark" />
         <span className="relative mb-[12%] flex w-52 flex-col items-center transition-[rotate] duration-700 ease-spring group-hover:-rotate-3 @lg:w-64">
           <span
             className={`relative z-1 aspect-2/1 w-full rounded-t-full bg-linear-to-b to-light from-40% ${SHADES[shade]!.fill}`}
@@ -33,8 +33,8 @@ export function Shop() {
               lit ? "opacity-70" : "scale-x-50 opacity-0"
             }`}
           />
-          <span className="relative h-36 w-3 bg-dark @lg:h-44" />
-          <span className="relative h-5 w-32 rounded-t-full bg-dark" />
+          <span className="relative h-36 w-3 bg-dark dark:bg-light @lg:h-44" />
+          <span className="relative h-5 w-32 rounded-t-full bg-dark dark:bg-light" />
         </span>
       </button>
 

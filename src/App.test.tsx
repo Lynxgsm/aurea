@@ -58,10 +58,18 @@ test("a slider changes the color", () => {
 });
 
 test("opens the color of a shared link", () => {
+  history.replaceState(null, "", "/?color=FF0000");
+  render(<App />);
+
+  expect(field("Hexa").value).toBe("#FF0000");
+});
+
+test("still opens links shared with the old French address", async () => {
   history.replaceState(null, "", "/?couleur=FF0000");
   render(<App />);
 
   expect(field("Hexa").value).toBe("#FF0000");
+  await vi.waitFor(() => expect(location.search).toBe("?color=FF0000"), 2000);
 });
 
 test("saves a palette, picks it again, then removes it", async () => {
@@ -94,7 +102,7 @@ test("copies a color, the Tailwind theme and the link", async () => {
   await user.click(screen.getByRole("button", { name: "Copier pour Tailwind" }));
   expect(await navigator.clipboard.readText()).toContain("--primary: oklch(");
   await user.click(screen.getByRole("button", { name: "Copier le lien" }));
-  expect(await navigator.clipboard.readText()).toContain("?couleur=7639B3");
+  expect(await navigator.clipboard.readText()).toContain("?color=7639B3");
   expect(screen.getByRole("status").textContent).toBe("Copié");
 });
 

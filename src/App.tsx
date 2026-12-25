@@ -1,7 +1,7 @@
 import { type CSSProperties, useState } from "react";
 import { Backdrop } from "./components/Backdrop";
-import { DisplaySettings } from "./components/DisplaySettings";
 import { SitePreview } from "./components/demos/SitePreview";
+import { LanguageButton } from "./components/LanguageButton";
 import { GoldenPalette } from "./components/palette/GoldenPalette";
 import { Recipe } from "./components/palette/Recipe";
 import { SavedPalettes } from "./components/palette/SavedPalettes";
@@ -39,7 +39,7 @@ export function App() {
           </h1>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
             <p className="text-lg text-soft">{m.intro()}</p>
-            <DisplaySettings locale={locale} onLocaleChange={changeLocale} />
+            <LanguageButton locale={locale} onChange={changeLocale} />
           </div>
           <div className="mt-6 grid items-start gap-10 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] xl:gap-14">
             <Picker color={color} accent={palette.accent} onChange={setColor} />

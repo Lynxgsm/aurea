@@ -33,7 +33,7 @@ export function Readability({ palette }: { palette: Palette }) {
   const vibrating = pairs.filter(({ vibrates }) => vibrates).length;
 
   return (
-    <section id="lisibilite" className="mt-20 scroll-mt-8">
+    <section id="readability" className="mt-20 scroll-mt-8">
       <h2 className="text-3xl font-bold tracking-tight">{m.readability_title()}</h2>
       <div className="mt-6 flex items-center gap-6">
         <ScoreRing score={score} />
