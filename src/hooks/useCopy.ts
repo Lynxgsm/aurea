@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { m } from "../paraglide/messages";
 
 const MESSAGE_MS = 1400;
 
@@ -17,8 +18,8 @@ export function useCopy<Target extends string>() {
     messageFor: (target: Target) => (result?.target === target ? result.message : null),
     copy: (target: Target, text: string) =>
       navigator.clipboard.writeText(text).then(
-        () => setResult({ target, message: "Copié" }),
-        () => setResult({ target, message: "Échec" }),
+        () => setResult({ target, message: m.copy_done() }),
+        () => setResult({ target, message: m.copy_failed() }),
       ),
   };
 }

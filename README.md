@@ -22,6 +22,8 @@ annoncent leur contenu, les résultats en gras ([motifs de lecture](https://www.
 saturation avant la luminosité. Les palettes enregistrées et récentes restent dans le navigateur (`localStorage`), et
 l'adresse `?couleur=7639B3` ouvre une palette.
 
+La langue et le thème suivent le navigateur et le système. Deux boutons en haut de la page permettent d'en changer.
+
 « Copier pour Tailwind » produit des variables CSS pour Tailwind v4 aux noms de shadcn/ui : `primary`
 (principale), `secondary` (claire), `accent` et `foreground` (sombre). À coller à la fin du fichier CSS global.
 
@@ -50,5 +52,8 @@ lance le testeur de Bun, pas Vitest.
   Tailwind). Les tests sont à côté des fichiers testés.
 - `src/hooks/` : l'état partagé avec le navigateur (copie, palettes enregistrées).
 - `src/components/` : l'interface, un dossier par zone de la page (`picker`, `palette`, `readability`, `demos`).
+- `messages/` : les textes en français et en anglais. [Paraglide](https://paraglidejs.com) en fait des fonctions typées
+  dans `src/paraglide/`, un dossier généré par `bun install`, `bun dev` et `bun run build`. Après un changement de texte,
+  `bun run i18n` le met à jour.
 - `e2e/` : les tests de bout en bout.
 - `.github/workflows/deploy.yml` : vérifie, teste, construit et déploie sur GitHub Pages.

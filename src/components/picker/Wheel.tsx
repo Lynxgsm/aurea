@@ -1,5 +1,6 @@
 import type { CSSProperties, PointerEvent } from "react";
 import type { Color } from "../../lib/color";
+import { formatNumber } from "../../lib/format";
 import { GOLDEN_ANGLE } from "../../lib/palette";
 
 const onWheel = ({ h, s }: Color): CSSProperties => {
@@ -57,7 +58,7 @@ export function Wheel({ color, accent, onChange }: { color: Color; accent: Color
         className="absolute -translate-1/2 rounded-full bg-paper px-1.5 text-sm font-semibold whitespace-nowrap"
         style={onWheel({ ...color, h: color.h - GOLDEN_ANGLE / 2, s: 56 / 60 })}
       >
-        137,5°
+        {formatNumber(GOLDEN_ANGLE)}°
       </span>
     </div>
   );

@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
+import { setLocale } from "./paraglide/runtime";
 
 const field = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
 const score = () =>
@@ -21,6 +22,7 @@ async function type(name: string, text: string) {
 
 beforeEach(() => {
   localStorage.clear();
+  setLocale("fr", { reload: false });
   history.replaceState(null, "", "/");
 });
 
@@ -130,4 +132,29 @@ test("switches between the demo sites", async () => {
     await user.click(screen.getByRole("button", { name }));
     expect(screen.getByRole("button", { name, pressed: true })).toBeDefined();
   }
+});
+
+test("switching the language translates the page and keeps the color", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await type("Hexa", "#FF0000");
+  await user.click(screen.getByRole("button", { name: "English" }));
+
+  expect(field("Hex").value).toBe("#FF0000");
+  expect(screen.getByRole("button", { name: "Copy the accent color #0047F2" })).toBeDefined();
+  expect(screen.getByText("137.5°")).toBeDefined();
+  expect(document.documentElement.lang).toBe("en");
+  expect(document.title).toBe("Golden ratio palette");
+});
+
+test("the theme button overrides the system, then follows it again", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: "Passer en mode sombre" }));
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(localStorage.getItem("theme")).toBe("dark");
+
+  await user.click(screen.getByRole("button", { name: "Passer en mode clair" }));
+  expect(document.documentElement.dataset.theme).toBeUndefined();
+  expect(localStorage.getItem("theme")).toBeNull();
 });

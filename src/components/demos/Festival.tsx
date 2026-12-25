@@ -1,20 +1,22 @@
 import { useState } from "react";
+import { weekdays } from "../../lib/format";
+import { m } from "../../paraglide/messages";
 
 const NIGHTS = [
   {
-    day: "Jeudi",
+    day: 3,
     artist: "Solène Kerbrat Trio",
-    detail: "Piano, contrebasse et balais, sur la péniche amarrée au quai nord.",
+    detail: m.festival_trio,
   },
   {
-    day: "Vendredi",
+    day: 4,
     artist: "Les Frères Andrian",
-    detail: "Guitares de Tananarive et rythmes ternaires, sous la halle.",
+    detail: m.festival_brothers,
   },
   {
-    day: "Samedi",
+    day: 5,
     artist: "Grand Orchestre du Canal",
-    detail: "Dix-sept musiciens pour finir, et la piste reste ouverte jusqu’à deux heures.",
+    detail: m.festival_orchestra,
   },
 ];
 
@@ -39,6 +41,7 @@ const SHAPES = [
 export function Festival({ hue }: { hue: number }) {
   const [night, setNight] = useState(0);
   const [booked, setBooked] = useState<number[]>([]);
+  const days = weekdays();
   const current = NIGHTS[night]!;
   const isBooked = booked.includes(night);
   const quarterTurns = Math.round(hue / 30);
@@ -50,11 +53,9 @@ export function Festival({ hue }: { hue: number }) {
           <p className="text-xl font-bold">Contretemps</p>
           <div>
             <h3 className="max-w-[14ch] text-4xl leading-none font-bold tracking-tight text-balance @lg:text-5xl @4xl:text-6xl">
-              Trois nuits de jazz au bord du canal
+              {m.festival_title()}
             </h3>
-            <p className="mt-5 max-w-[42ch] text-lg">
-              Concerts en plein air, du jeudi au samedi. Venez à vélo, repartez en rythme.
-            </p>
+            <p className="mt-5 max-w-[42ch] text-lg">{m.festival_intro()}</p>
           </div>
         </div>
         <div aria-hidden className="grid grid-cols-4 self-center @2xl:grid-cols-3">
@@ -74,7 +75,7 @@ export function Festival({ hue }: { hue: number }) {
       </div>
 
       <div className="grid bg-light text-on-light @2xl:grid-cols-[382fr_618fr]">
-        <div role="group" aria-label="Choisir une soirée" className="flex flex-col p-3 @lg:p-6">
+        <div role="group" aria-label={m.festival_nights()} className="flex flex-col p-3 @lg:p-6">
           {NIGHTS.map(({ day }, index) => (
             <button
               key={day}
@@ -85,14 +86,14 @@ export function Festival({ hue }: { hue: number }) {
                 index === night ? "bg-dark text-on-dark" : "hover:translate-x-2"
               }`}
             >
-              {day}
+              {days[day]}
             </button>
           ))}
         </div>
         <div className="flex flex-col items-start justify-between gap-6 bg-dark p-6 text-on-dark @lg:p-10">
           <div key={night} className="pop">
             <h4 className="text-3xl font-bold tracking-tight">{current.artist}</h4>
-            <p className="mt-3 max-w-[46ch] text-lg">{current.detail}</p>
+            <p className="mt-3 max-w-[46ch] text-lg">{current.detail()}</p>
           </div>
           <button
             type="button"
@@ -101,7 +102,7 @@ export function Festival({ hue }: { hue: number }) {
             className="cursor-pointer rounded-xl bg-accent px-6 py-3 text-lg font-bold text-on-accent transition-[scale] duration-400 ease-spring hover:scale-105 focus-visible:outline-current active:scale-95"
           >
             <span key={String(isBooked)} className="pop block">
-              {isBooked ? "Place réservée" : "Réserver"}
+              {isBooked ? m.festival_booked() : m.festival_book()}
             </span>
           </button>
         </div>

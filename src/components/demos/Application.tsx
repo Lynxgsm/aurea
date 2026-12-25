@@ -1,17 +1,19 @@
 import { useState } from "react";
+import { formatNumber, weekdays } from "../../lib/format";
+import { m } from "../../paraglide/messages";
 
-const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 const WEEKS = [
-  { name: "Cette semaine", km: [5.2, 3.8, 7.4, 4.1, 6.3, 11.6, 8.2] },
-  { name: "Semaine passée", km: [4.4, 6.1, 2.9, 5.7, 3.2, 9.3, 6.8] },
+  { name: m.app_this_week, km: [5.2, 3.8, 7.4, 4.1, 6.3, 11.6, 8.2] },
+  { name: m.app_last_week, km: [4.4, 6.1, 2.9, 5.7, 3.2, 9.3, 6.8] },
 ];
 const LONGEST = 12;
 
-const km = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const formatKm = (distance: number) => formatNumber(distance, { minimumFractionDigits: 1 });
 
 export function Application() {
   const [week, setWeek] = useState(0);
   const [day, setDay] = useState(5);
+  const days = weekdays();
   const runs = WEEKS[week]!.km;
 
   return (
@@ -19,17 +21,19 @@ export function Application() {
       <div className="flex flex-col justify-between gap-10 p-6 @lg:p-10">
         <p className="text-xl font-bold">Foulée</p>
         <div>
-          <h3 className="text-2xl font-bold">{DAYS[day]}</h3>
+          <h3 className="text-2xl font-bold">{days[day]}</h3>
           <p key={`${week}-${day}`} className="pop text-7xl leading-none font-bold tracking-tight tabular-nums">
-            {km.format(runs[day]!)}
+            {formatKm(runs[day]!)}
             <span className="text-3xl"> km</span>
           </p>
-          <p className="mt-5 text-lg">{km.format(runs.reduce((total, run) => total + run))} km sur la semaine</p>
+          <p className="mt-5 text-lg">
+            {m.app_total({ distance: formatKm(runs.reduce((total, run) => total + run)) })}
+          </p>
         </div>
-        <div role="group" aria-label="Choisir une semaine" className="flex flex-wrap gap-2">
+        <div role="group" aria-label={m.app_week()} className="flex flex-wrap gap-2">
           {WEEKS.map(({ name }, index) => (
             <button
-              key={name}
+              key={name()}
               type="button"
               aria-pressed={index === week}
               onClick={() => setWeek(index)}
@@ -37,7 +41,7 @@ export function Application() {
                 index === week ? "bg-light text-on-light" : "hover:scale-105"
               }`}
             >
-              {name}
+              {name()}
             </button>
           ))}
         </div>
@@ -45,15 +49,15 @@ export function Application() {
 
       <div
         role="group"
-        aria-label="Kilomètres par jour"
+        aria-label={m.app_days()}
         className="grid h-[340px] grid-cols-7 gap-2 p-6 pt-0 @lg:gap-3 @lg:p-10 @2xl:h-full"
       >
-        {DAYS.map((name, index) => (
+        {days.map((name, index) => (
           <button
             key={name}
             type="button"
             aria-pressed={index === day}
-            aria-label={`${name}, ${km.format(runs[index]!)} km`}
+            aria-label={m.app_day({ day: name, distance: formatKm(runs[index]!) })}
             onClick={() => setDay(index)}
             className="group flex h-full min-w-0 cursor-pointer flex-col items-center gap-3 focus-visible:outline-current"
           >

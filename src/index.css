@@ -14,10 +14,14 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
+  --color-surface: var(--surface);
+  --color-danger: var(--danger);
+  --color-veil: var(--veil);
   --ease-spring: var(--spring);
 }
 
 :root {
+  color-scheme: light dark;
   --spring: linear(0, 0.21 6%, 0.68 15%, 1.02 25%, 1.1 32%, 1.08 40%, 1 56%, 0.99 70%, 1);
   --glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -43,10 +47,25 @@
   initial-value: black;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
 .palette {
-  --paper: color-mix(in oklab, var(--light) 16%, white);
-  --ink: oklch(from var(--main) 0.22 min(c, 0.04) h);
-  --soft: oklch(from var(--main) 0.36 min(c, 0.04) h);
+  --paper: light-dark(color-mix(in oklab, var(--light) 16%, white), oklch(from var(--main) 0.19 min(c, 0.035) h));
+  --surface: light-dark(white, oklch(from var(--main) 0.29 min(c, 0.045) h));
+  --ink: light-dark(oklch(from var(--main) 0.22 min(c, 0.04) h), oklch(from var(--main) 0.96 min(c, 0.015) h));
+  --soft: light-dark(oklch(from var(--main) 0.36 min(c, 0.04) h), oklch(from var(--main) 0.83 min(c, 0.03) h));
+  --danger: light-dark(oklch(0.396 0.141 25.7), oklch(0.81 0.114 19.6));
+  --veil: light-dark(transparent, oklch(from var(--main) 0.19 min(c, 0.035) h / 0.7));
   transition:
     --main 0.25s,
     --accent 0.25s,
@@ -135,6 +154,27 @@
   stroke-dasharray: 1;
   animation: draw 2.2s 0.5s var(--glide) backwards;
 }
+/* Slows the picker down over 240px of scrolling, where sticky alone stops it dead after 120px. */
+@media (width >= 64rem) {
+  .settle {
+    animation: settle linear both;
+    animation-timeline: scroll();
+    animation-range: 0 240px;
+  }
+}
+.slide-up {
+  transition:
+    translate 0.5s var(--glide),
+    display 0.5s allow-discrete;
+}
+.slide-up[hidden] {
+  translate: 0 calc(100% + 1rem);
+}
+@starting-style {
+  .slide-up:not([hidden]) {
+    translate: 0 calc(100% + 1rem);
+  }
+}
 .unfold {
   animation: unfold 0.9s var(--glide) backwards;
 }
@@ -157,6 +197,17 @@
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+/* The curves are exact parabolas: the speed goes evenly from the page's to zero. */
+@keyframes settle {
+  from {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+  }
+  50% {
+    translate: 0 30px;
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
   }
 }
 @keyframes unfold {

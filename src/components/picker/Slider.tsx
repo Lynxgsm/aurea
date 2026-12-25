@@ -1,10 +1,12 @@
 import { type Color, toHex } from "../../lib/color";
+import { formatPercent } from "../../lib/format";
+import { m } from "../../paraglide/messages";
 
 export const SLIDERS = [
-  { key: "h", label: "Teinte", max: 359, unit: "°" },
-  { key: "s", label: "Saturation", max: 100, unit: " %" },
-  { key: "v", label: "Luminosité", max: 100, unit: " %" },
-  { key: "a", label: "Opacité", max: 100, unit: " %" },
+  { key: "h", label: m.slider_hue, max: 359 },
+  { key: "s", label: m.slider_saturation, max: 100 },
+  { key: "v", label: m.slider_brightness, max: 100 },
+  { key: "a", label: m.slider_opacity, max: 100 },
 ] as const;
 
 type Channel = (typeof SLIDERS)[number];
@@ -24,28 +26,26 @@ export function Slider({
   color: Color;
   onChange: (color: Color) => void;
 }) {
-  const { key, label, max, unit } = slider;
+  const { key, label, max } = slider;
   const scale = key === "h" ? 1 : 100;
   const value = Math.min(max, Math.round(color[key] * scale));
+  const text = key === "h" ? `${value}°` : formatPercent(value / scale);
 
   return (
     <label className="grid grow grid-cols-[var(--label,auto)_1fr_3rem] items-center gap-3 text-sm font-semibold">
-      {label}
+      {label()}
       <input
         type="range"
         max={max}
         value={value}
-        aria-valuetext={`${value}${unit}`}
+        aria-valuetext={text}
         onChange={(event) => onChange({ ...color, [key]: event.target.valueAsNumber / scale })}
         className="slider"
         style={{
           background: key === "a" ? `linear-gradient(90deg, white, ${toHex({ ...color, a: 1 })})` : track(key, color),
         }}
       />
-      <span className="text-right tabular-nums">
-        {value}
-        {unit}
-      </span>
+      <span className="text-right tabular-nums">{text}</span>
     </label>
   );
 }

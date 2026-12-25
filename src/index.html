@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Palette au nombre d’or</title>
     <meta name="description" content="Une couleur de base, et le nombre d’or calcule l’accent, la teinte claire et la teinte sombre." />
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="stylesheet" href="./index.css" />
   </head>
   <body>

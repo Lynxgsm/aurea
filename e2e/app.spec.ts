@@ -76,3 +76,25 @@ test("the color stays within reach while scrolling", async ({ page, isMobile }) 
   }
   await expect(page.locator("#couleur .wheel")).toBeInViewport();
 });
+
+test.describe("with an English browser in dark mode", () => {
+  test.use({ locale: "en-US", colorScheme: "dark" });
+  const background = (page: Page) =>
+    page.evaluate(() => getComputedStyle(document.querySelector(".bg-paper")!).backgroundColor);
+
+  test("starts in English and dark, and remembers other choices", async ({ page }) => {
+    await page.goto("");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    const dark = await background(page);
+
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+    await page.getByRole("button", { name: "Français" }).click();
+    await expect(page.getByRole("button", { name: "Passer en mode sombre" })).toBeVisible();
+    await expect.poll(() => background(page)).not.toBe(dark);
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await expect(page.getByRole("button", { name: "Passer en mode sombre" })).toBeVisible();
+    expect(await background(page)).not.toBe(dark);
+  });
+});

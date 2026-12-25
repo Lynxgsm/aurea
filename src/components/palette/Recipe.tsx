@@ -1,33 +1,35 @@
 import { formatNumber, formatPercent } from "../../lib/format";
-import type { Palette } from "../../lib/palette";
+import { GOLDEN_ANGLE, GOLDEN_CUT, type Palette } from "../../lib/palette";
+import { m } from "../../paraglide/messages";
 import { ROLE_NAMES } from "../roleNames";
 
 export function Recipe({ palette }: { palette: Palette }) {
   const { main, accent, light, dark } = palette;
+  const cut = formatNumber(GOLDEN_CUT, { maximumFractionDigits: 3 });
   const recipe = [
     {
-      name: ROLE_NAMES.accent,
-      formula: `Teinte ${formatNumber(main.h)}° − 137,5° =`,
+      name: ROLE_NAMES.accent(),
+      formula: m.recipe_accent({ hue: formatNumber(main.h), angle: formatNumber(GOLDEN_ANGLE) }),
       result: `${formatNumber(accent.h)}°`,
-      rest: "Luminosité fixée à 95 %",
+      rest: m.recipe_brightness({ value: formatPercent(accent.v) }),
     },
     {
-      name: ROLE_NAMES.light,
-      formula: `Saturation ${formatPercent(main.s)} × 0,382 =`,
+      name: ROLE_NAMES.light(),
+      formula: m.recipe_light({ value: formatPercent(main.s), cut }),
       result: formatPercent(light.s),
-      rest: "Luminosité fixée à 81 %",
+      rest: m.recipe_brightness({ value: formatPercent(light.v) }),
     },
     {
-      name: ROLE_NAMES.dark,
-      formula: `Luminosité ${formatPercent(main.v)} × 0,382 =`,
+      name: ROLE_NAMES.dark(),
+      formula: m.recipe_dark({ value: formatPercent(main.v), cut }),
       result: formatPercent(dark.v),
-      rest: "Teinte et saturation gardées",
+      rest: m.recipe_kept(),
     },
   ];
 
   return (
     <details className="mt-8">
-      <summary className="w-fit cursor-pointer text-lg font-bold">Voir le calcul</summary>
+      <summary className="w-fit cursor-pointer text-lg font-bold">{m.recipe_title()}</summary>
       <dl className="mt-4 grid gap-5 sm:grid-cols-3">
         {recipe.map(({ name, formula, result, rest }) => (
           <div key={name}>

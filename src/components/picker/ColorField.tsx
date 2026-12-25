@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { type Color, parseColor } from "../../lib/color";
+import { m } from "../../paraglide/messages";
 
 export function ColorField({
   label,
@@ -43,13 +44,13 @@ export function ColorField({
           setDraft({ text: event.target.value, color: parsed ?? color });
           if (parsed) onChange(parsed);
         }}
-        className={`mt-1 h-12 w-full rounded-xl border-2 bg-white px-3 font-medium tabular-nums transition-colors ${
-          invalid ? "shake border-red-700" : "border-soft/50 hover:border-ink"
+        className={`mt-1 h-12 w-full rounded-xl border-2 bg-surface px-3 font-medium tabular-nums transition-colors ${
+          invalid ? "shake border-danger" : "border-soft/50 hover:border-ink"
         }`}
       />
       {invalid && (
-        <p id={`${id}-error`} role="alert" className="mt-1 text-sm text-red-900">
-          Format attendu : {example}
+        <p id={`${id}-error`} role="alert" className="mt-1 text-sm text-danger">
+          {m.field_error({ example })}
         </p>
       )}
     </div>

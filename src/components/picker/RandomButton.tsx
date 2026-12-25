@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Color } from "../../lib/color";
 import { randomReadableColor } from "../../lib/suggestions";
+import { m } from "../../paraglide/messages";
 
 export function RandomButton({ onChange, className }: { onChange: (color: Color) => void; className: string }) {
   const [rolls, setRolls] = useState(0);
@@ -8,8 +9,8 @@ export function RandomButton({ onChange, className }: { onChange: (color: Color)
   return (
     <button
       type="button"
-      aria-label="Couleur aléatoire bien lisible"
-      title="Couleur aléatoire bien lisible"
+      aria-label={m.picker_random()}
+      title={m.picker_random()}
       onClick={() => {
         setRolls(rolls + 1);
         onChange(randomReadableColor());

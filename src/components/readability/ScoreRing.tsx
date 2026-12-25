@@ -1,4 +1,5 @@
 import { formatNumber } from "../../lib/format";
+import { m } from "../../paraglide/messages";
 
 export function ScoreRing({ score }: { score: number }) {
   return (
@@ -18,7 +19,7 @@ export function ScoreRing({ score }: { score: number }) {
       </svg>
       <p className="absolute inset-0 flex flex-col items-center justify-center font-bold tabular-nums">
         <span className="text-4xl leading-none tracking-tight">{formatNumber(score)}</span>
-        <span className="text-sm text-soft">sur 10</span>
+        <span className="text-sm text-soft">{m.readability_out_of()}</span>
       </p>
     </div>
   );

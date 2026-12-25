@@ -1,5 +1,6 @@
 import { type Color, parseColor } from "../../lib/color";
 import { buildPalette, displayColors } from "../../lib/palette";
+import { m } from "../../paraglide/messages";
 
 function Row({ title, colors, onPick }: { title: string; colors: string[]; onPick: (color: Color) => void }) {
   if (!colors.length) return null;
@@ -15,9 +16,9 @@ function Row({ title, colors, onPick }: { title: string; colors: string[]; onPic
               <button
                 type="button"
                 title={hex}
-                aria-label={`Reprendre la palette ${hex}`}
+                aria-label={m.palettes_pick({ hex })}
                 onClick={() => onPick(color)}
-                className="flex h-11 w-20 cursor-pointer overflow-hidden rounded-xl border-3 border-white transition-[scale] duration-400 ease-spring hover:scale-110 active:scale-90"
+                className="flex h-11 w-20 cursor-pointer overflow-hidden rounded-xl border-3 border-surface transition-[scale] duration-400 ease-spring hover:scale-110 active:scale-90"
               >
                 {Object.entries(displayColors(buildPalette(color))).map(([role, { fill }]) => (
                   <span key={role} className="h-full grow first:grow-[2.6]" style={{ background: fill }} />
@@ -43,9 +44,9 @@ export function SavedPalettes({
   if (!favorites.length && !recents.length) return null;
 
   return (
-    <section aria-label="Vos palettes" className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
-      <Row title="Enregistrées" colors={favorites} onPick={onPick} />
-      <Row title="Récentes" colors={recents} onPick={onPick} />
+    <section aria-label={m.palettes_label()} className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
+      <Row title={m.palettes_saved()} colors={favorites} onPick={onPick} />
+      <Row title={m.palettes_recent()} colors={recents} onPick={onPick} />
     </section>
   );
 }
