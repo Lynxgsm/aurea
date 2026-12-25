@@ -34,7 +34,7 @@ export function App() {
       <div className="isolate min-h-dvh bg-paper font-sans text-ink">
         <Backdrop />
         <main className="mx-auto max-w-[1400px] px-4 pt-8 pb-28 lg:pb-16 sm:px-8 ">
-          <h1 className="max-w-[24ch] text-4xl leading-none font-bold tracking-tight text-balance sm:text-5xl lg:max-w-none">
+          <h1 className="max-w-[24ch] text-4xl leading-none font-bold tracking-tight text-balance sm:text-5xl lg:max-w-none lg:text-[2.6rem] xl:text-5xl">
             {m.headline()}
           </h1>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">

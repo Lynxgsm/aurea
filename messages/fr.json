@@ -1,9 +1,9 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "page_title": "Palette au nombre d’or",
-  "page_description": "Une couleur de base, et le nombre d’or calcule l’accent, la teinte claire et la teinte sombre.",
-  "headline": "Une couleur, et le nombre d’or fait la suite.",
-  "intro": "Choisissez une couleur : l’accent, la claire et la sombre se calculent toutes seules.",
+  "page_description": "D’une couleur à un thème Tailwind clair et sombre, avec une palette inspirée du nombre d’or et sa lisibilité notée sur 10.",
+  "headline": "D’une couleur à un thème Tailwind, en un clic.",
+  "intro": "Choisissez une couleur : la palette s’inspire du nombre d’or, et sa lisibilité est notée sur 10.",
   "theme_to_dark": "Passer en mode sombre",
   "theme_to_light": "Passer en mode clair",
   "role_main": "Principale",

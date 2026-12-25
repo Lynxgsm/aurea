@@ -1,9 +1,9 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "page_title": "Golden ratio palette",
-  "page_description": "One base color, and the golden ratio works out the accent, light and dark shades.",
-  "headline": "One color, the golden ratio does the rest.",
-  "intro": "Pick a color: the accent, light and dark shades work themselves out.",
+  "page_description": "From one color to a light and dark Tailwind theme, with a palette inspired by the golden ratio and its readability scored out of 10.",
+  "headline": "From one color to a Tailwind theme, in one click.",
+  "intro": "Pick a color: the palette takes its cue from the golden ratio, and its readability is scored out of 10.",
   "theme_to_dark": "Switch to dark mode",
   "theme_to_light": "Switch to light mode",
   "role_main": "Main",
